@@ -1,11 +1,11 @@
 class Solution {
 public:
-    bool isAnagram(string s, string t) {
+    bool isAnagram(const string& s, const string& t) {
         if (s.size() != t.size()) {         // different lengths can't match
             return false;
         }
         int count[26] = {0};                // one counter per letter a-z
-        for (int i = 0; i < (int)s.size(); i++) {
+        for (size_t i = 0; i < s.size(); i++) {
             count[s[i] - 'a']++;            // letter from s: add one
             count[t[i] - 'a']--;            // letter from t: take one away
         }

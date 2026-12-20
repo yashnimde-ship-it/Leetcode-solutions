@@ -43,6 +43,7 @@ Analogy: a weighing scale. Every letter of `s` goes on the left pan, every lette
 - **Frequency counting:** instead of remembering where things are, remember how many of each there are. It helps because anagrams are defined only by counts, not order. Analogy: a shopkeeper's stock register says "12 pens, 5 notebooks", not where each pen sits on the shelf.
 - **Fixed-size array as a hash map:** with only 26 possible letters, an `int count[26]` works like a tiny, super-fast hash map. `s[i] - 'a'` turns a letter into an index: 'a' → 0, 'b' → 1, ..., 'z' → 25. It helps because array access is the fastest lookup there is.
 - **Character arithmetic:** in C++ a `char` is stored as a number (its ASCII code), so `'c' - 'a'` equals 2. Analogy: seat numbers in a row. If row seats start at 'a', then seat 'c' is 2 seats from the start.
+- **Pass by `const` reference (`const string&`):** LeetCode's starter code takes the strings by value, which copies both of them (up to 50,000 letters each) before we even start. Taking them as `const string&` reads the originals directly, and `const` promises we won't change them. It helps both runtime and memory. Analogy: reading a notice on the college board instead of photocopying it first.
 - **Increment / decrement trick:** using +1 for one word and −1 for the other means we only need one array and one final check.
 - **Early length check:** different lengths can never be anagrams, so we skip all the work.
 
@@ -50,12 +51,12 @@ Analogy: a weighing scale. Every letter of `s` goes on the left pan, every lette
 ```cpp
 class Solution {
 public:
-    bool isAnagram(string s, string t) {
+    bool isAnagram(const string& s, const string& t) {
         if (s.size() != t.size()) {         // different lengths can't match
             return false;
         }
         int count[26] = {0};                // one counter per letter a-z
-        for (int i = 0; i < (int)s.size(); i++) {
+        for (size_t i = 0; i < s.size(); i++) {
             count[s[i] - 'a']++;            // letter from s: add one
             count[t[i] - 'a']--;            // letter from t: take one away
         }
@@ -72,12 +73,12 @@ public:
 ## 7. Code explanation, line by line
 - `class Solution {`: LeetCode wraps every answer in a class called `Solution`.
 - `public:`: makes the function usable from outside the class, so LeetCode can call it.
-- `bool isAnagram(string s, string t) {`: takes the two words and returns true or false.
+- `bool isAnagram(const string& s, const string& t) {`: takes the two words by `const` reference, so neither is copied and neither can be changed, and returns true or false.
 - `if (s.size() != t.size()) {`: compares the lengths of the two words.
 - `return false;`: different lengths mean different letter counts, so it can't be an anagram.
 - `}`: closes the `if`.
 - `int count[26] = {0};`: makes an array of 26 integers, all set to 0. `count[0]` is for 'a', `count[25]` is for 'z'.
-- `for (int i = 0; i < (int)s.size(); i++) {`: walks through every position. Since both words have the same length now, one loop covers both. `(int)` converts the size to a normal int so the comparison doesn't trigger a signed/unsigned warning.
+- `for (size_t i = 0; i < s.size(); i++) {`: walks through every position. Both words have the same length now, so one loop covers both. `size_t` matches the type `size()` returns, so there's no signed/unsigned warning and no cast needed.
 - `count[s[i] - 'a']++;`: finds the counter for the letter at position `i` in `s` and adds 1.
 - `count[t[i] - 'a']--;`: finds the counter for the letter at position `i` in `t` and subtracts 1.
 - `}`: closes the loop.

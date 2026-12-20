@@ -35,35 +35,33 @@ return false;
 Analogy: imagine checking whether two students in a class of 60 share a birthday by asking every student to compare with every other student one by one. That's 1,770 conversations for just 60 people.
 
 ## 4. Optimized logic
-Keep a "seen" register. Walk through the list once. For each number, **try to add it** to the register:
-- If the add fails, the number was already there, so we've found a duplicate: return `true`.
-- If the add works, the number is new, so move on.
+**Sort the list first.** After sorting, any repeated numbers sit right next to each other. So we only need to compare each number with the one just before it.
 
-If we reach the end without a failed add, return `false`.
+Steps:
+- Sort `nums` in place (inside the same list, no new list).
+- Walk from the second number to the end. If a number equals the one before it, return `true`.
+- If the walk finishes, every number was different: return `false`.
 
-Two small speed-ups make this as fast as it gets:
-- **Reserve space up front.** We tell the set roughly how many numbers are coming, so it never has to stop and grow itself halfway through.
-- **Check and add in one step.** `insert()` already tells us whether the number was new, so we don't need a separate lookup before it.
+Why not a hash set? A hash set is O(n) in theory, but on LeetCode it's slower in practice and much heavier on memory: every number becomes a separate node with extra pointers, plus a big bucket table. Sorting reuses the list we were already given, so it needs almost no extra memory, and modern sort is extremely fast on plain integers. That's why it does better on both of LeetCode's charts.
 
-Analogy: a security guard at the college gate with a register of ID numbers. Each student hands over their ID and the guard tries to write it in. If the register says "already written", someone has entered twice. One action per student, not two.
+Analogy: to check whether two students in a class share a roll number, line everyone up in roll-number order. Now duplicates are standing shoulder to shoulder, and you just walk down the line once looking at each pair of neighbours.
 
 ## 5. Key concepts
-- **Hash set (`unordered_set`):** a collection that stores unique values and can answer "is this value inside?" in about the same time no matter how big it gets (O(1) on average). It helps because "have I seen this before?" is exactly the question we ask for every number. Everyday analogy: your phone's contact search. You type a name and it appears instantly, without scrolling through all contacts.
-- **`insert()` returns a pair:** `seen.insert(x)` gives back two things. `.first` points to the element, and `.second` is a `bool`: `true` if `x` was newly added, `false` if it was already there. It helps because one call does both the check and the add, so each number touches the hash table once instead of twice. Analogy: a ticket counter that either prints your ticket or says "you already have one", in a single visit.
-- **`reserve()`:** `seen.reserve(nums.size() * 2)` sets aside enough buckets in advance. Without it, the set keeps doubling its storage as it fills up and has to re-place every element each time (called rehashing). It helps because we skip all that moving around. Analogy: booking a big enough hall for the whole batch, instead of shifting the event to a bigger room every time more students show up. We reserve about twice the count so the set stays roomy and lookups stay fast.
-- **One pass:** we look at each number only once, from left to right. It helps because the work grows in a straight line with the input size, not as a square.
-- **Early exit:** the moment we find a repeat, we return. It helps because the answer is already known. Analogy: once you find your lost keys, you stop searching the rest of the house.
-- **Trading space for time:** we use extra memory (the set) to avoid the slow double loop. This trade appears in a huge number of problems.
+- **Sorting (`std::sort`):** rearranges the list in increasing order in O(n log n) time. It helps because equal values become neighbours, so "is there a repeat anywhere?" becomes "is there a repeat next door?". Everyday analogy: sorting a pile of exam papers by roll number before checking for duplicates.
+- **In-place:** `sort(nums.begin(), nums.end())` sorts the list we were handed instead of making a copy. It helps memory a lot: no extra array, no hash table. The catch is that the caller's list gets reordered, which LeetCode allows here.
+- **Adjacent comparison:** after sorting, compare `nums[i]` with `nums[i - 1]`. One pass, no extra storage.
+- **Big-O vs real speed:** O(n log n) sounds worse than O(n), but constants matter. A hash set does hashing, memory allocation and pointer chasing for every number; sorting integers is a tight loop over one block of memory that the CPU cache loves. For n up to 1,00,000, sorting usually wins on LeetCode.
+- **Space vs time trade-off:** the hash set uses O(n) extra memory to get O(n) time. Sorting uses about O(log n) extra memory (for the sort's internal recursion) and O(n log n) time. Here the memory saving is huge and the time cost is small.
+- **Early exit:** the moment we find a repeat, we return.
 
 ## 6. Code
 ```cpp
 class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
-        unordered_set<int> seen;
-        seen.reserve(nums.size() * 2);          // no rehashing while inserting
-        for (int x : nums) {
-            if (!seen.insert(x).second) {       // insert fails -> already seen
+        sort(nums.begin(), nums.end());         // equal numbers end up side by side
+        for (size_t i = 1; i < nums.size(); i++) {
+            if (nums[i] == nums[i - 1]) {       // same as the one before it
                 return true;
             }
         }
@@ -75,66 +73,63 @@ public:
 ## 7. Code explanation, line by line
 - `class Solution {`: LeetCode wraps every answer inside a class called `Solution`.
 - `public:`: makes the function below usable from outside the class, so LeetCode can call it.
-- `bool containsDuplicate(vector<int>& nums) {`: the function returns `bool` (true or false). It takes the list by reference (`&`), which means no copy is made, saving time and memory.
-- `unordered_set<int> seen;`: creates an empty set that will hold every number we've already looked at.
-- `seen.reserve(nums.size() * 2);`: books enough space for all the numbers up front, so the set never has to grow and rehash while we insert.
-- `for (int x : nums) {`: a range-based loop. It hands us each number of `nums` one by one, and calls it `x`.
-- `if (!seen.insert(x).second) {`: tries to add `x`. `.second` is `true` if it was new and `false` if it was already there. The `!` flips it, so the `if` runs only when `x` was already in the set.
-- `return true;`: `x` was seen before, so it's a duplicate and we stop right away.
+- `bool containsDuplicate(vector<int>& nums) {`: returns `bool` (true or false). It takes the list by reference (`&`), so no copy is made, and it lets us sort the original list in place.
+- `sort(nums.begin(), nums.end());`: sorts the whole list from its first element (`begin()`) to the end (`end()`), smallest to largest. Equal numbers are now neighbours.
+- `for (size_t i = 1; i < nums.size(); i++) {`: starts at position 1 because position 0 has no number before it. `size_t` is the unsigned type that `size()` returns, so no signed/unsigned warning.
+- `if (nums[i] == nums[i - 1]) {`: is this number the same as the one right before it?
+- `return true;`: yes, so there's a duplicate and we stop.
 - `}`: closes the `if`.
-- `}`: closes the `for` loop. (When `x` is new, `insert` has already stored it, so there's nothing else to do.)
-- `return false;`: the loop finished without returning, so no number repeated.
+- `}`: closes the `for` loop.
+- `return false;`: no two neighbours matched, so every number is unique.
 - `}`: closes the function.
 - `};`: closes the class. The semicolon is required after a class in C++.
 
 ## 8. Dry run (`nums = [1, 2, 3, 1]`)
-| Step | x | insert(x).second | Meaning | seen after |
-|------|---|------------------|---------|-----------|
-| 1 | 1 | true | new, stored | {1} |
-| 2 | 2 | true | new, stored | {1, 2} |
-| 3 | 3 | true | new, stored | {1, 2, 3} |
-| 4 | 1 | **false** | already there, return `true` | {1, 2, 3} |
+Start: `nums = [1, 2, 3, 1]`. After sorting: `[1, 1, 2, 3]`.
 
-Answer: `true`.
+| i | nums[i - 1] | nums[i] | Equal? | Action |
+|---|-------------|---------|--------|--------|
+| 1 | 1 | 1 | **Yes** | return `true` |
+
+Answer: `true`. Second example, `[1, 2, 3, 4]` is already sorted; the pairs (1,2), (2,3), (3,4) never match, so the answer is `false`.
 
 ## 9. Time and space complexity
 | Approach | Time | Extra space |
 |----------|------|-------------|
 | Brute force | O(n²) | O(1) |
-| Sorting first, then checking neighbours | O(n log n) | O(1) or O(log n) |
-| Hash set (our code) | O(n) average | O(n) |
+| Hash set | O(n) average | O(n), and heavy in practice |
+| Sort + neighbours (our code) | O(n log n) | O(log n) for the sort's recursion |
 
-The set can hold up to `n` numbers in the worst case (when all are unique).
+On LeetCode, the hash set version landed around 115 MB in your submission; sorting in place avoids the hash table entirely, so it should land in the much lighter group on the memory chart. LeetCode's numbers change a little on every run, so treat the percentiles as rough.
 
 ## 10. Tricky parts
-- **Read `.second` correctly.** `true` means "newly added" (not a duplicate). We want the opposite, which is why the condition has `!` in front.
-- **Reserve isn't required for correctness.** The code gives the same answer without it; it only avoids the time spent regrowing the set.
-- **Negative numbers and zero** work fine. The set doesn't care about the sign.
-- **A list of one number** can never have a duplicate, and the code correctly returns `false`.
+- **Start the loop at 1, not 0.** At `i = 0`, `nums[i - 1]` would read outside the list.
+- **The input gets reordered.** That's fine on LeetCode. In real code, say so, or sort a copy if the caller needs the original order (which costs O(n) memory again).
+- **Negative numbers and zero** sort normally, so they're fine.
+- **A list of one number** skips the loop and correctly returns `false`.
 
 ## 11. Common mistakes
-- Forgetting the `!`, which makes the function return `true` for the very first number.
-- Writing a separate `contains()` check and then `insert()`. It's correct, but it looks the number up twice.
-- Starting the brute-force inner loop at `j = 0`, which compares a number with itself and always says `true`.
-- Forgetting the final `return false;`, which gives a compile error ("not all paths return a value").
-- Using `set` instead of `unordered_set`. It still works, but each lookup is O(log n) instead of O(1).
+- Starting the loop at `i = 0` and reading `nums[-1]`, which is undefined behaviour.
+- Forgetting to sort first, so neighbours tell you nothing.
+- Comparing `nums[i]` with `nums[i + 1]` and looping all the way to `nums.size() - 1` without care, which reads past the end.
+- Sorting a copy (`vector<int> copy = nums;`) "to be safe", which throws away the memory saving.
+- Thinking O(n log n) must always be slower than O(n). On real hardware with these sizes, it often isn't.
 
 ## 12. Pattern
-**Hash set "have I seen this?"** Whenever a problem asks about repeats, uniqueness or "first time something appears", think: keep a set of what you've met, and check each new item against it.
+**Sort to bring equal things together.** Whenever a problem asks about duplicates, pairs or groups and you're allowed to reorder the input, sorting first often turns a hard search into a simple neighbour check. When you can't reorder, or need O(n), fall back to a hash set.
 
-Related problems: 1. Two Sum (hash map version of the same idea), 219. Contains Duplicate II, 128. Longest Consecutive Sequence, 202. Happy Number, 141. Linked List Cycle (set version).
+Related problems: 1. Two Sum (hash map), 15. 3Sum (sort + two pointers), 219. Contains Duplicate II, 128. Longest Consecutive Sequence, 26. Remove Duplicates from Sorted Array.
 
 ## 13. Memory trick
-**"Gate register: try to write the name; if it's already there, ring the bell."**
+**"Line them up, then look next door."**
 
-Picture the college gate guard with a thick register booked big enough for the whole college. Every student who walks in, the guard tries to write their ID in. Most times the pen goes down smoothly (new student). If the register shouts "already written!", alarm bell: duplicate! One stroke of the pen per student, never a separate look first.
+Picture the morning assembly. The PT teacher makes everyone stand in roll-number order. Now if two students have the same roll number, they're forced to stand shoulder to shoulder. The teacher walks down the line once, glancing only at each student and the one beside them. No register, no notebook, just the line itself.
 
 ## 14. Interview takeaway
 How to talk through it out loud:
-- **Restate and confirm:** "I need to return true if any value appears at least twice. Can the list be empty or have negatives?" (Both are fine for this approach.)
+- **Restate and confirm:** "I need to return true if any value appears at least twice. Am I allowed to modify the input?" That question decides between sorting and a hash set.
 - **Give the brute force:** "I can compare every pair with two loops. That's O(n²) time and O(1) space."
-- **Spot the waste:** "For each number I'm really asking one question: have I seen it before? Re-scanning the whole list to answer that is wasteful."
-- **Give the improvement:** "A hash set answers that in O(1). One pass, and `insert()` both checks and adds, so each number is hashed once. I reserve space up front to avoid rehashing. That's O(n) time and O(n) space."
-- **Mention the alternative:** "If memory is tight, I can sort first and compare neighbours: O(n log n) time, little extra space, but it changes the original order."
+- **Give two better options:** "A hash set gives O(n) time but O(n) extra memory. Sorting in place gives O(n log n) time and almost no extra memory, and then duplicates are neighbours."
+- **Pick one with a reason:** "If I can modify the input, I'd sort: it's simpler, uses far less memory, and in practice it's just as fast or faster for 10⁵ integers. If the order must be kept, I'd use the hash set."
 - **Edge cases:** one element, all equal, all different, negative numbers.
-- **What interviewers look for:** that you can state the time/space trade-off clearly and pick an approach for a reason. Knowing that `insert()` returns whether the value was new, and why `reserve()` helps, shows you know the library well, not just the idea.
+- **What interviewers look for:** that you know both approaches and can explain the trade-off in plain words. Asking "can I modify the input?" before choosing shows you think like an engineer, not just a problem-solver.

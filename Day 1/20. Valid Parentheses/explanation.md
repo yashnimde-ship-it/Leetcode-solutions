@@ -49,30 +49,30 @@ Use a stack, but instead of storing the opening bracket, store **the closing bra
 - If the string has an odd number of characters, it can never be valid, so return `false` straight away.
 - Read the string from left to right.
 - Opening bracket: push its partner. For `(` push `)`, for `{` push `}`, for `[` push `]`.
+- If more than half the string is now waiting to be closed, there aren't enough characters left to close them all, so return `false`.
 - Closing bracket: it must be exactly the bracket on top of the stack. If the stack is empty or the top is different, return `false`. If it matches, pop it off.
 - At the end, the string is valid only if the stack is empty (nothing left waiting).
 
-Storing the expected closer turns the long "which opener matches this closer?" check into one simple comparison: `st.back() != c`.
+Storing the expected closer turns the long "which opener matches this closer?" check into one simple comparison: `st.back() != c`. The "more than half" check means the stack never holds more than half the string, which keeps memory small and rejects strings like `"(((((((("` early.
 
-Analogy: a pile of plates where each plate has the name of the person who must collect it written on it. When someone comes to collect, they can only take the **top** plate, and it must have their name. No looking up a table of who pairs with whom.
+Analogy: a pile of plates where each plate has the name of the person who must collect it written on it. When someone comes to collect, they can only take the **top** plate, and it must have their name.
 
 ## 5. Key concepts
 - **Stack (LIFO):** a "last in, first out" container. You can only add to, look at, or remove from the top. It helps because brackets close in reverse order of opening, which is exactly LIFO. Everyday analogy: a stack of chapatis in a dabba. The last one put in is the first one you take out.
-- **`string` used as a stack:** `std::string` has `push_back()`, `back()` and `pop_back()`, so it works as a stack of characters. It helps because it stores characters in one continuous block of memory, which is faster than `std::stack<char>` (built on `deque`, which splits memory into chunks). Analogy: a single long shelf instead of several small cupboards.
-- **`reserve()`:** `st.reserve(s.size())` books enough room for the worst case up front, so the string never has to grow and copy itself.
+- **`string` used as a stack:** `std::string` has `push_back()`, `back()` and `pop_back()`, so it works as a stack of characters. It helps because it keeps characters in one continuous block of memory, which is faster and lighter than `std::stack<char>` (built on `deque`, which allocates memory in big chunks). Analogy: a single long shelf instead of several cupboards.
+- **Pass by `const` reference (`const string&`):** avoids copying the whole input string when the function is called, saving time and memory.
 - **Push the expected closer:** we store what we are waiting for, not what we saw. It helps because matching becomes a single equality check.
-- **Odd-length shortcut:** every valid string is made of pairs, so its length must be even. It helps because we reject half of all bad inputs without reading them.
+- **Odd-length shortcut:** every valid string is made of pairs, so its length must be even.
+- **Half-length cap:** if more than `n / 2` brackets are open, even closing every remaining character can't balance them. It helps because the stack never grows past half the input, and hopeless strings are rejected early. We don't `reserve()` space up front, because most strings never need the worst-case size.
 - **Nesting:** `([])` is like Russian dolls. The innermost doll must close before the outer one. A stack naturally tracks "what's innermost right now".
-- **Early exit:** as soon as something is wrong, we return `false` without reading the rest.
 
 ## 6. Code
 ```cpp
 class Solution {
 public:
-    bool isValid(string s) {
+    bool isValid(const string& s) {
         if (s.size() % 2 != 0) return false;    // odd length can never match
-        string st;                              // string used as a fast stack
-        st.reserve(s.size());
+        string st;                              // string used as a small stack
         for (char c : s) {
             if (c == '(') st.push_back(')');    // push the closer we expect
             else if (c == '{') st.push_back('}');
@@ -80,7 +80,9 @@ public:
             else {
                 if (st.empty() || st.back() != c) return false;
                 st.pop_back();
+                continue;
             }
+            if (st.size() > s.size() / 2) return false;  // too many open to ever close
         }
         return st.empty();
     }
@@ -90,18 +92,19 @@ public:
 ## 7. Code explanation, line by line
 - `class Solution {`: LeetCode wraps every answer in a class called `Solution`.
 - `public:`: makes the function usable from outside the class, so LeetCode can call it.
-- `bool isValid(string s) {`: takes the bracket string and returns true or false.
+- `bool isValid(const string& s) {`: takes the bracket string by `const` reference (no copy, no changes) and returns true or false.
 - `if (s.size() % 2 != 0) return false;`: `%` gives the remainder after dividing by 2. A remainder of 1 means odd length, which can never be fully paired.
 - `string st;`: an empty string that we use as our stack of expected closing brackets.
-- `st.reserve(s.size());`: books room for the worst case (all openers), so the string never resizes.
 - `for (char c : s) {`: goes through each character of the string, calling it `c`.
 - `if (c == '(') st.push_back(')');`: an opening round bracket, so we now expect a `)`. Push it on top.
 - `else if (c == '{') st.push_back('}');`: same for curly brackets.
 - `else if (c == '[') st.push_back(']');`: same for square brackets.
 - `else {`: otherwise `c` is a closing bracket.
-- `if (st.empty() || st.back() != c) return false;`: if nothing is waiting, or the bracket we expected on top isn't this one, the string is invalid. `||` means "or", and C++ checks `st.empty()` first, so `st.back()` never runs on an empty string.
+- `if (st.empty() || st.back() != c) return false;`: if nothing is waiting, or the bracket we expected on top isn't this one, the string is invalid. C++ checks `st.empty()` first, so `st.back()` never runs on an empty string.
 - `st.pop_back();`: it matched, so remove that expected closer from the top.
+- `continue;`: jump straight to the next character. A closing bracket only makes the stack smaller, so the size check below isn't needed for it.
 - `}`: closes the `else`.
+- `if (st.size() > s.size() / 2) return false;`: we only reach this line after pushing an opener. If more than half the string is now waiting to be closed, it can't possibly balance.
 - `}`: closes the `for` loop.
 - `return st.empty();`: if any closers are still expected, e.g. `"(("`, it's invalid. Empty stack means everything matched.
 - `}`: closes the function.
@@ -124,13 +127,14 @@ Quick second run, `s = "([])"`: push `)`, push `]`, `]` equals top → pop, `)` 
 | Approach | Time | Extra space |
 |----------|------|-------------|
 | Repeated delete (brute force) | O(n²) | O(n) for the string copy |
-| Stack of expected closers (our code) | O(n) | O(n) in the worst case, e.g. `"(((((("` |
+| Stack of expected closers (our code) | O(n) | O(n / 2) at most, thanks to the half-length cap |
 
-The big-O is the same as a normal `stack<char>` solution. The string-as-stack, `reserve()` and odd-length check make it faster in practice.
+The big-O is the same as a normal `stack<char>` solution. The contiguous string stack, the `const` reference, the odd-length check and the half-length cap make it faster and lighter in practice.
 
 ## 10. Tricky parts
 - **Check `empty()` before `back()`.** Calling `back()` on an empty string is undefined behaviour and can crash. Putting `st.empty()` first in the `||` makes C++ skip `back()` when the stack is empty (this is called short-circuit evaluation).
-- **Leftover closers.** A string like `"(("` never triggers a `return false` inside the loop, so the final `st.empty()` check is essential.
+- **The `continue` matters.** Without it, the half-length check would also run after a pop. That's harmless but pointless work.
+- **Leftover closers.** A string like `"(("` never triggers a `return false` inside the loop (2 open is not more than 4 / 2), so the final `st.empty()` check is essential.
 - **We compare with the closer, not the opener.** Because we pushed `)` for `(`, a closing `)` must equal the top exactly.
 
 ## 11. Common mistakes
@@ -155,6 +159,6 @@ How to talk through it out loud:
 - **Give the brute force:** "I could repeatedly delete adjacent pairs like `()` until nothing changes. That works, but it's O(n²)."
 - **Spot the waste:** "Each pass rescans the whole string. But at any moment, the only bracket that can legally close next is the most recently opened one."
 - **Give the improvement:** "That's last-in-first-out, so a stack fits. I push the closer I expect, so matching is one comparison. O(n) time, O(n) space."
-- **Mention the practical speed-ups:** odd-length early exit, `string` as a contiguous stack, and `reserve()` to avoid resizing.
+- **Mention the practical speed-ups:** odd-length early exit, `string` as a contiguous stack, a `const` reference so the input isn't copied, and the half-length cap that keeps the stack small.
 - **Edge cases:** closer with an empty stack (`"]"`), leftover openers (`"(("`), wrong nesting (`"([)]"`), odd length.
 - **What interviewers look for:** recognising "most recent" means stack, and remembering both failure cases (empty stack and leftovers). The "push the expected closer" trick is a neat detail that shows you think about making code simpler, not just correct.
