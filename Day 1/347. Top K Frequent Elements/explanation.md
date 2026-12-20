@@ -52,9 +52,10 @@ Analogy: a school sports day with podium steps numbered 1 to `n`. Each student s
 
 ## 5. Key concepts
 - **Frequency map (`unordered_map<int, int>`):** stores "number → how many times". It helps because counting everything takes one pass with O(1) updates. Analogy: a tally sheet where you put a stroke next to each name every time it's called.
+- **`reserve()`:** `freq.reserve(nums.size() * 2)` books enough room in the map up front, and `result.reserve(k)` books exactly `k` slots in the answer. It helps because neither has to grow and copy itself halfway through. Analogy: booking the full hall for sports day in advance instead of shifting rooms as more students turn up.
 - **Bucket sort:** when the possible values (here, counts from 1 to `n`) are limited, you can place items directly in slots for each value instead of comparing them. It helps because it avoids the O(n log n) cost of comparison sorting. Analogy: sorting coins by dropping each into a ₹1, ₹2, ₹5 or ₹10 tray, rather than comparing coins with each other.
 - **Index = count:** using the count itself as the bucket position (`buckets[count]`) is what makes placement O(1).
-- **Early stop:** we stop collecting as soon as we have `k` numbers.
+- **Return as soon as we have k:** the moment the answer holds `k` numbers, we `return` it directly from inside both loops. It helps because no more buckets are visited, and the code needs no extra "have we finished?" check in the outer loop.
 - **Alternative: min-heap of size k.** Keep a `priority_queue` of at most `k` items, kicking out the smallest count whenever it grows past `k`. That's O(n log k), handy when `k` is small or data streams in.
 
 ## 6. Code
@@ -62,22 +63,18 @@ Analogy: a school sports day with podium steps numbered 1 to `n`. Each student s
 class Solution {
 public:
     vector<int> topKFrequent(vector<int>& nums, int k) {
-        unordered_map<int, int> freq;                   // number -> how many times
-        for (int x : nums) {
-            freq[x]++;
-        }
+        unordered_map<int, int> freq;
+        freq.reserve(nums.size() * 2);
+        for (int x : nums) freq[x]++;
         int n = nums.size();
-        vector<vector<int>> buckets(n + 1);             // buckets[c] = numbers seen c times
-        for (auto& [num, count] : freq) {
-            buckets[count].push_back(num);
-        }
+        vector<vector<int>> buckets(n + 1);
+        for (auto& [num, count] : freq) buckets[count].push_back(num);
         vector<int> result;
-        for (int c = n; c >= 1 && (int)result.size() < k; c--) {
-            for (int num : buckets[c]) {                // most frequent first
+        result.reserve(k);
+        for (int c = n; c >= 1; c--) {
+            for (int num : buckets[c]) {
                 result.push_back(num);
-                if ((int)result.size() == k) {
-                    break;
-                }
+                if ((int)result.size() == k) return result;
             }
         }
         return result;
@@ -90,24 +87,20 @@ public:
 - `public:`: makes the function usable from outside the class, so LeetCode can call it.
 - `vector<int> topKFrequent(vector<int>& nums, int k) {`: takes the list by reference (no copy) and `k`, and returns a list of `k` numbers.
 - `unordered_map<int, int> freq;`: an empty tally sheet: number → count.
-- `for (int x : nums) {`: goes through each number.
-- `freq[x]++;`: adds 1 to that number's count. If `x` is new, the map creates it with 0 first, then adds 1.
-- `}`: closes the loop.
+- `freq.reserve(nums.size() * 2);`: books space so the map never rehashes while counting.
+- `for (int x : nums) freq[x]++;`: adds 1 to each number's count. If `x` is new, the map creates it with 0 first, then adds 1.
 - `int n = nums.size();`: stores the list length. No count can be bigger than this.
 - `vector<vector<int>> buckets(n + 1);`: makes `n + 1` empty lists, numbered 0 to `n`. We need `n + 1` so that index `n` exists (a number could appear `n` times).
-- `for (auto& [num, count] : freq) {`: goes through each map entry, unpacking it into `num` and `count`.
-- `buckets[count].push_back(num);`: drops the number into the bucket matching its count.
-- `}`: closes the loop.
+- `for (auto& [num, count] : freq) buckets[count].push_back(num);`: goes through each map entry, unpacking it into `num` and `count`, and drops the number into the bucket matching its count.
 - `vector<int> result;`: the answer, empty for now.
-- `for (int c = n; c >= 1 && (int)result.size() < k; c--) {`: walks the buckets from the highest count down to 1, and stops early once we have `k` numbers. `(int)` avoids a signed/unsigned warning.
+- `result.reserve(k);`: we know the answer will hold exactly `k` numbers, so we book that many slots.
+- `for (int c = n; c >= 1; c--) {`: walks the buckets from the highest count down to 1.
 - `for (int num : buckets[c]) {`: goes through every number in this bucket.
 - `result.push_back(num);`: adds it to the answer.
-- `if ((int)result.size() == k) {`: do we have enough now?
-- `break;`: yes, so leave the inner loop. The outer loop's condition then stops too.
-- `}`: closes the `if`.
+- `if ((int)result.size() == k) return result;`: as soon as we have `k` numbers, we're done, so return immediately. `(int)` avoids a signed/unsigned warning.
 - `}`: closes the inner loop.
 - `}`: closes the outer loop.
-- `return result;`: gives back the top `k` numbers.
+- `return result;`: a safety return. LeetCode guarantees `k` is valid, so the early return always fires first, but C++ needs every path to return something.
 - `}`: closes the function.
 - `};`: closes the class.
 
@@ -126,9 +119,9 @@ public:
 | 5 | [] | [] |
 | 4 | [] | [] |
 | 3 | [1] | [1] |
-| 2 | [2] | [1, 2] → size equals k, stop |
+| 2 | [2] | [1, 2] → size equals k, return now |
 
-Answer: `[1, 2]`.
+Bucket 1 (holding 3) is never visited. Answer: `[1, 2]`.
 
 ## 9. Time and space complexity
 Let `n` = length of `nums`.
@@ -143,16 +136,17 @@ Bucket sort is O(n) because counting is one pass, placing is one pass over disti
 
 ## 10. Tricky parts
 - **Bucket size is `n + 1`, not `n`.** If every element is the same number, its count is `n`, so index `n` must exist.
-- **Stop exactly at `k`.** A bucket can hold several numbers, so check the size inside the inner loop, not only in the outer one.
+- **Return from inside the inner loop.** A bucket can hold several numbers, so the size check must sit right after each `push_back`, not only once per bucket.
+- **The last `return result;` normally never runs.** It's there because C++ requires every path to return a value.
 - **Bucket 0 is never used.** Every number in the map appears at least once, which is why the loop stops at `c >= 1`.
 - **Negative numbers** are fine, because they're stored as values in buckets, never used as indexes.
 
 ## 11. Common mistakes
 - Making `buckets(n)` instead of `buckets(n + 1)`, which crashes when one number fills the whole list.
 - Returning the counts instead of the numbers.
+- Checking `result.size() == k` only after a whole bucket, which can return more than `k` numbers.
 - Using a max-heap of all elements and popping `k` times. It works, but it's O(n + k log n), not the best you can do.
 - With a min-heap, comparing by the number instead of its count.
-- Forgetting the early break, which returns more than `k` numbers.
 
 ## 12. Pattern
 **Count, then bucket by count (or heap for top-k).** Whenever a problem says "most frequent", "top k" or "k largest/smallest", think: frequency map first, then bucket sort if the range is small, or a heap of size `k` otherwise.
