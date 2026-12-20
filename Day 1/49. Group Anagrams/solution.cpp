@@ -1,15 +1,17 @@
 class Solution {
 public:
     vector<vector<string>> groupAnagrams(vector<string>& strs) {
-        unordered_map<string, vector<string>> groups;   // sorted word -> its group
-        for (const string& word : strs) {
-            string key = word;
-            sort(key.begin(), key.end());               // anagrams share this key
-            groups[key].push_back(word);
+        unordered_map<string, vector<string>> groups;
+        groups.reserve(strs.size() * 2);
+        for (string& word : strs) {
+            string key(26, 0);                  // 26 letter counts as the key
+            for (char c : word) key[c - 'a']++;
+            groups[key].push_back(move(word));  // move, no copy
         }
         vector<vector<string>> result;
+        result.reserve(groups.size());
         for (auto& [key, words] : groups) {
-            result.push_back(words);                    // one list per group
+            result.push_back(move(words));
         }
         return result;
     }
