@@ -1,6 +1,10 @@
 # LeetCode Solutions
 
+[![Compile solutions](https://github.com/yashnimde-ship-it/Leetcode-solutions/actions/workflows/compile.yml/badge.svg)](https://github.com/yashnimde-ship-it/Leetcode-solutions/actions/workflows/compile.yml)
+
 My LeetCode solutions in C++20, one folder per day. Each problem has `solution.cpp` and `explanation.md`, which walks through the problem in simple words, the brute force, the optimized idea, a dry run, complexity, common mistakes and the pattern behind it.
+
+Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++20.
 
 ## Problems
 
