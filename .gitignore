@@ -1,0 +1,9 @@
+# Compiler output. Solutions (.cpp) and explanations (.md) stay tracked.
+*.o
+*.obj
+*.out
+*.exe
+a.out
+build/
+.vscode/
+.DS_Store
