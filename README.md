@@ -1,0 +1,58 @@
+# LeetCode Solutions
+
+My LeetCode solutions in C++20, one folder per day. Each problem has `solution.cpp` and `explanation.md`, which walks through the problem in simple words, the brute force, the optimized idea, a dry run, complexity, common mistakes and the pattern behind it.
+
+## Problems
+
+### Day 1
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 20 | Valid Parentheses | Easy | [solution.cpp](Day%201/20.%20Valid%20Parentheses/solution.cpp) | [explanation.md](Day%201/20.%20Valid%20Parentheses/explanation.md) |
+| 49 | Group Anagrams | Medium | [solution.cpp](Day%201/49.%20Group%20Anagrams/solution.cpp) | [explanation.md](Day%201/49.%20Group%20Anagrams/explanation.md) |
+| 217 | Contains Duplicate | Easy | [solution.cpp](Day%201/217.%20Contains%20Duplicate/solution.cpp) | [explanation.md](Day%201/217.%20Contains%20Duplicate/explanation.md) |
+| 242 | Valid Anagram | Easy | [solution.cpp](Day%201/242.%20Valid%20Anagram/solution.cpp) | [explanation.md](Day%201/242.%20Valid%20Anagram/explanation.md) |
+| 347 | Top K Frequent Elements | Medium | [solution.cpp](Day%201/347.%20Top%20K%20Frequent%20Elements/solution.cpp) | [explanation.md](Day%201/347.%20Top%20K%20Frequent%20Elements/explanation.md) |
+| 2104 | Sum of Subarray Ranges (Daily Question) | Medium | [solution.cpp](Day%201/2104.%20Sum%20of%20Subarray%20Ranges/solution.cpp) | [explanation.md](Day%201/2104.%20Sum%20of%20Subarray%20Ranges/explanation.md) |
+
+### Day 2
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 3 | Longest Substring Without Repeating Characters | Medium | [solution.cpp](Day%202/3.%20Longest%20Substring%20Without%20Repeating%20Characters/solution.cpp) | [explanation.md](Day%202/3.%20Longest%20Substring%20Without%20Repeating%20Characters/explanation.md) |
+| 121 | Best Time to Buy and Sell Stock | Easy | [solution.cpp](Day%202/121.%20Best%20Time%20to%20Buy%20and%20Sell%20Stock/solution.cpp) | [explanation.md](Day%202/121.%20Best%20Time%20to%20Buy%20and%20Sell%20Stock/explanation.md) |
+| 125 | Valid Palindrome | Easy | [solution.cpp](Day%202/125.%20Valid%20Palindrome/solution.cpp) | [explanation.md](Day%202/125.%20Valid%20Palindrome/explanation.md) |
+| 167 | Two Sum II - Input Array Is Sorted | Medium | [solution.cpp](Day%202/167.%20Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted/solution.cpp) | [explanation.md](Day%202/167.%20Two%20Sum%20II%20-%20Input%20Array%20Is%20Sorted/explanation.md) |
+| 206 | Reverse Linked List | Easy | [solution.cpp](Day%202/206.%20Reverse%20Linked%20List/solution.cpp) | [explanation.md](Day%202/206.%20Reverse%20Linked%20List/explanation.md) |
+| 2060 | Check if an Original String Exists Given Two Encoded Strings (Daily Question) | Hard | [solution.cpp](Day%202/2060.%20Check%20if%20an%20Original%20String%20Exists%20Given%20Two%20Encoded%20Strings/solution.cpp) | [explanation.md](Day%202/2060.%20Check%20if%20an%20Original%20String%20Exists%20Given%20Two%20Encoded%20Strings/explanation.md) |
+
+### Day 3
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 21 | Merge Two Sorted Lists | Easy | [solution.cpp](Day%203/21.%20Merge%20Two%20Sorted%20Lists/solution.cpp) | [explanation.md](Day%203/21.%20Merge%20Two%20Sorted%20Lists/explanation.md) |
+| 141 | Linked List Cycle | Easy | [solution.cpp](Day%203/141.%20Linked%20List%20Cycle/solution.cpp) | [explanation.md](Day%203/141.%20Linked%20List%20Cycle/explanation.md) |
+| 155 | Min Stack | Medium | [solution.cpp](Day%203/155.%20Min%20Stack/solution.cpp) | [explanation.md](Day%203/155.%20Min%20Stack/explanation.md) |
+| 238 | Product of Array Except Self | Medium | [solution.cpp](Day%203/238.%20Product%20of%20Array%20Except%20Self/solution.cpp) | [explanation.md](Day%203/238.%20Product%20of%20Array%20Except%20Self/explanation.md) |
+| 704 | Binary Search | Easy | [solution.cpp](Day%203/704.%20Binary%20Search/solution.cpp) | [explanation.md](Day%203/704.%20Binary%20Search/explanation.md) |
+| 3545 | Minimum Deletions for At Most K Distinct Characters | Easy | [solution.cpp](Day%203/3545.%20Minimum%20Deletions%20for%20At%20Most%20K%20Distinct%20Characters/solution.cpp) | [explanation.md](Day%203/3545.%20Minimum%20Deletions%20for%20At%20Most%20K%20Distinct%20Characters/explanation.md) |
+
+### Day 4
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 11 | Container With Most Water | Medium | [solution.cpp](Day%204/11.%20Container%20With%20Most%20Water/solution.cpp) | [explanation.md](Day%204/11.%20Container%20With%20Most%20Water/explanation.md) |
+| 35 | Search Insert Position | Easy | [solution.cpp](Day%204/35.%20Search%20Insert%20Position/solution.cpp) | [explanation.md](Day%204/35.%20Search%20Insert%20Position/explanation.md) |
+| 283 | Move Zeroes | Easy | [solution.cpp](Day%204/283.%20Move%20Zeroes/solution.cpp) | [explanation.md](Day%204/283.%20Move%20Zeroes/explanation.md) |
+| 739 | Daily Temperatures | Medium | [solution.cpp](Day%204/739.%20Daily%20Temperatures/solution.cpp) | [explanation.md](Day%204/739.%20Daily%20Temperatures/explanation.md) |
+| 876 | Middle of the Linked List | Easy | [solution.cpp](Day%204/876.%20Middle%20of%20the%20Linked%20List/solution.cpp) | [explanation.md](Day%204/876.%20Middle%20of%20the%20Linked%20List/explanation.md) |
+| 2262 | Total Appeal of A String (Daily Question) | Hard | [solution.cpp](Day%204/2262.%20Total%20Appeal%20of%20A%20String/solution.cpp) | [explanation.md](Day%204/2262.%20Total%20Appeal%20of%20A%20String/explanation.md) |
+
+## Folder layout
+
+```
+Day N/
+  <number>. <title>/
+    solution.cpp
+    explanation.md
+```
