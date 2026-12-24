@@ -52,6 +52,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 876 | Middle of the Linked List | Easy | [solution.cpp](Day%204/876.%20Middle%20of%20the%20Linked%20List/solution.cpp) | [explanation.md](Day%204/876.%20Middle%20of%20the%20Linked%20List/explanation.md) |
 | 2262 | Total Appeal of A String (Daily Question) | Hard | [solution.cpp](Day%204/2262.%20Total%20Appeal%20of%20A%20String/solution.cpp) | [explanation.md](Day%204/2262.%20Total%20Appeal%20of%20A%20String/explanation.md) |
 
+### Day 5
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 26 | Remove Duplicates from Sorted Array | Easy | [solution.cpp](Day%205/26.%20Remove%20Duplicates%20from%20Sorted%20Array/solution.cpp) | [explanation.md](Day%205/26.%20Remove%20Duplicates%20from%20Sorted%20Array/explanation.md) |
+| 74 | Search a 2D Matrix | Medium | [solution.cpp](Day%205/74.%20Search%20a%202D%20Matrix/solution.cpp) | [explanation.md](Day%205/74.%20Search%20a%202D%20Matrix/explanation.md) |
+| 150 | Evaluate Reverse Polish Notation | Medium | [solution.cpp](Day%205/150.%20Evaluate%20Reverse%20Polish%20Notation/solution.cpp) | [explanation.md](Day%205/150.%20Evaluate%20Reverse%20Polish%20Notation/explanation.md) |
+| 232 | Implement Queue using Stacks | Easy | [solution.cpp](Day%205/232.%20Implement%20Queue%20using%20Stacks/solution.cpp) | [explanation.md](Day%205/232.%20Implement%20Queue%20using%20Stacks/explanation.md) |
+| 234 | Palindrome Linked List | Easy | [solution.cpp](Day%205/234.%20Palindrome%20Linked%20List/solution.cpp) | [explanation.md](Day%205/234.%20Palindrome%20Linked%20List/explanation.md) |
+| 319 | Bulb Switcher (Daily Question) | Medium | [solution.cpp](Day%205/319.%20Bulb%20Switcher/solution.cpp) | [explanation.md](Day%205/319.%20Bulb%20Switcher/explanation.md) |
+
 ## Folder layout
 
 ```
