@@ -63,6 +63,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 234 | Palindrome Linked List | Easy | [solution.cpp](Day%205/234.%20Palindrome%20Linked%20List/solution.cpp) | [explanation.md](Day%205/234.%20Palindrome%20Linked%20List/explanation.md) |
 | 319 | Bulb Switcher (Daily Question) | Medium | [solution.cpp](Day%205/319.%20Bulb%20Switcher/solution.cpp) | [explanation.md](Day%205/319.%20Bulb%20Switcher/explanation.md) |
 
+### Day 6
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 33 | Search in Rotated Sorted Array | Medium | [solution.cpp](Day%206/33.%20Search%20in%20Rotated%20Sorted%20Array/solution.cpp) | [explanation.md](Day%206/33.%20Search%20in%20Rotated%20Sorted%20Array/explanation.md) |
+| 56 | Merge Intervals | Medium | [solution.cpp](Day%206/56.%20Merge%20Intervals/solution.cpp) | [explanation.md](Day%206/56.%20Merge%20Intervals/explanation.md) |
+| 88 | Merge Sorted Array | Easy | [solution.cpp](Day%206/88.%20Merge%20Sorted%20Array/solution.cpp) | [explanation.md](Day%206/88.%20Merge%20Sorted%20Array/explanation.md) |
+| 160 | Intersection of Two Linked Lists | Easy | [solution.cpp](Day%206/160.%20Intersection%20of%20Two%20Linked%20Lists/solution.cpp) | [explanation.md](Day%206/160.%20Intersection%20of%20Two%20Linked%20Lists/explanation.md) |
+| 383 | Ransom Note | Easy | [solution.cpp](Day%206/383.%20Ransom%20Note/solution.cpp) | [explanation.md](Day%206/383.%20Ransom%20Note/explanation.md) |
+| 672 | Bulb Switcher II (Daily Question) | Medium | [solution.cpp](Day%206/672.%20Bulb%20Switcher%20II/solution.cpp) | [explanation.md](Day%206/672.%20Bulb%20Switcher%20II/explanation.md) |
+
 ## Folder layout
 
 ```
