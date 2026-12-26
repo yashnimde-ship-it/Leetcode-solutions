@@ -74,6 +74,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 383 | Ransom Note | Easy | [solution.cpp](Day%206/383.%20Ransom%20Note/solution.cpp) | [explanation.md](Day%206/383.%20Ransom%20Note/explanation.md) |
 | 672 | Bulb Switcher II (Daily Question) | Medium | [solution.cpp](Day%206/672.%20Bulb%20Switcher%20II/solution.cpp) | [explanation.md](Day%206/672.%20Bulb%20Switcher%20II/explanation.md) |
 
+### Day 7
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 15 | 3Sum | Medium | [solution.cpp](Day%207/15.%203Sum/solution.cpp) | [explanation.md](Day%207/15.%203Sum/explanation.md) |
+| 70 | Climbing Stairs | Easy | [solution.cpp](Day%207/70.%20Climbing%20Stairs/solution.cpp) | [explanation.md](Day%207/70.%20Climbing%20Stairs/explanation.md) |
+| 136 | Single Number | Easy | [solution.cpp](Day%207/136.%20Single%20Number/solution.cpp) | [explanation.md](Day%207/136.%20Single%20Number/explanation.md) |
+| 153 | Find Minimum in Rotated Sorted Array | Medium | [solution.cpp](Day%207/153.%20Find%20Minimum%20in%20Rotated%20Sorted%20Array/solution.cpp) | [explanation.md](Day%207/153.%20Find%20Minimum%20in%20Rotated%20Sorted%20Array/explanation.md) |
+| 203 | Remove Linked List Elements | Easy | [solution.cpp](Day%207/203.%20Remove%20Linked%20List%20Elements/solution.cpp) | [explanation.md](Day%207/203.%20Remove%20Linked%20List%20Elements/explanation.md) |
+| 3842 | Toggle Light Bulbs (Daily Question) | Easy | [solution.cpp](Day%207/3842.%20Toggle%20Light%20Bulbs/solution.cpp) | [explanation.md](Day%207/3842.%20Toggle%20Light%20Bulbs/explanation.md) |
+
 ## Folder layout
 
 ```
