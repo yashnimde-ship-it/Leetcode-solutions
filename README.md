@@ -85,6 +85,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 203 | Remove Linked List Elements | Easy | [solution.cpp](Day%207/203.%20Remove%20Linked%20List%20Elements/solution.cpp) | [explanation.md](Day%207/203.%20Remove%20Linked%20List%20Elements/explanation.md) |
 | 3842 | Toggle Light Bulbs (Daily Question) | Easy | [solution.cpp](Day%207/3842.%20Toggle%20Light%20Bulbs/solution.cpp) | [explanation.md](Day%207/3842.%20Toggle%20Light%20Bulbs/explanation.md) |
 
+### Day 8
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 104 | Maximum Depth of Binary Tree | Easy | [solution.cpp](Day%208/104.%20Maximum%20Depth%20of%20Binary%20Tree/solution.cpp) | [explanation.md](Day%208/104.%20Maximum%20Depth%20of%20Binary%20Tree/explanation.md) |
+| 128 | Longest Consecutive Sequence | Medium | [solution.cpp](Day%208/128.%20Longest%20Consecutive%20Sequence/solution.cpp) | [explanation.md](Day%208/128.%20Longest%20Consecutive%20Sequence/explanation.md) |
+| 169 | Majority Element | Easy | [solution.cpp](Day%208/169.%20Majority%20Element/solution.cpp) | [explanation.md](Day%208/169.%20Majority%20Element/explanation.md) |
+| 198 | House Robber | Medium | [solution.cpp](Day%208/198.%20House%20Robber/solution.cpp) | [explanation.md](Day%208/198.%20House%20Robber/explanation.md) |
+| 268 | Missing Number | Easy | [solution.cpp](Day%208/268.%20Missing%20Number/solution.cpp) | [explanation.md](Day%208/268.%20Missing%20Number/explanation.md) |
+| 3894 | Traffic Signal Color (Daily Question) | Easy | [solution.cpp](Day%208/3894.%20Traffic%20Signal%20Color/solution.cpp) | [explanation.md](Day%208/3894.%20Traffic%20Signal%20Color/explanation.md) |
+
 ## Folder layout
 
 ```
