@@ -96,6 +96,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 268 | Missing Number | Easy | [solution.cpp](Day%208/268.%20Missing%20Number/solution.cpp) | [explanation.md](Day%208/268.%20Missing%20Number/explanation.md) |
 | 3894 | Traffic Signal Color (Daily Question) | Easy | [solution.cpp](Day%208/3894.%20Traffic%20Signal%20Color/solution.cpp) | [explanation.md](Day%208/3894.%20Traffic%20Signal%20Color/explanation.md) |
 
+### Day 9
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 102 | Binary Tree Level Order Traversal | Medium | [solution.cpp](Day%209/102.%20Binary%20Tree%20Level%20Order%20Traversal/solution.cpp) | [explanation.md](Day%209/102.%20Binary%20Tree%20Level%20Order%20Traversal/explanation.md) |
+| 191 | Number of 1 Bits | Easy | [solution.cpp](Day%209/191.%20Number%20of%201%20Bits/solution.cpp) | [explanation.md](Day%209/191.%20Number%20of%201%20Bits/explanation.md) |
+| 205 | Isomorphic Strings | Easy | [solution.cpp](Day%209/205.%20Isomorphic%20Strings/solution.cpp) | [explanation.md](Day%209/205.%20Isomorphic%20Strings/explanation.md) |
+| 226 | Invert Binary Tree | Easy | [solution.cpp](Day%209/226.%20Invert%20Binary%20Tree/solution.cpp) | [explanation.md](Day%209/226.%20Invert%20Binary%20Tree/explanation.md) |
+| 875 | Koko Eating Bananas | Medium | [solution.cpp](Day%209/875.%20Koko%20Eating%20Bananas/solution.cpp) | [explanation.md](Day%209/875.%20Koko%20Eating%20Bananas/explanation.md) |
+| 2053 | Kth Distinct String in an Array (Daily Question) | Easy | [solution.cpp](Day%209/2053.%20Kth%20Distinct%20String%20in%20an%20Array/solution.cpp) | [explanation.md](Day%209/2053.%20Kth%20Distinct%20String%20in%20an%20Array/explanation.md) |
+
 ## Folder layout
 
 ```
