@@ -107,6 +107,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 875 | Koko Eating Bananas | Medium | [solution.cpp](Day%209/875.%20Koko%20Eating%20Bananas/solution.cpp) | [explanation.md](Day%209/875.%20Koko%20Eating%20Bananas/explanation.md) |
 | 2053 | Kth Distinct String in an Array (Daily Question) | Easy | [solution.cpp](Day%209/2053.%20Kth%20Distinct%20String%20in%20an%20Array/solution.cpp) | [explanation.md](Day%209/2053.%20Kth%20Distinct%20String%20in%20an%20Array/explanation.md) |
 
+### Day 10
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 14 | Longest Common Prefix | Easy | [solution.cpp](Day%2010/14.%20Longest%20Common%20Prefix/solution.cpp) | [explanation.md](Day%2010/14.%20Longest%20Common%20Prefix/explanation.md) |
+| 19 | Remove Nth Node From End of List | Medium | [solution.cpp](Day%2010/19.%20Remove%20Nth%20Node%20From%20End%20of%20List/solution.cpp) | [explanation.md](Day%2010/19.%20Remove%20Nth%20Node%20From%20End%20of%20List/explanation.md) |
+| 100 | Same Tree | Easy | [solution.cpp](Day%2010/100.%20Same%20Tree/solution.cpp) | [explanation.md](Day%2010/100.%20Same%20Tree/explanation.md) |
+| 199 | Binary Tree Right Side View | Medium | [solution.cpp](Day%2010/199.%20Binary%20Tree%20Right%20Side%20View/solution.cpp) | [explanation.md](Day%2010/199.%20Binary%20Tree%20Right%20Side%20View/explanation.md) |
+| 338 | Counting Bits | Easy | [solution.cpp](Day%2010/338.%20Counting%20Bits/solution.cpp) | [explanation.md](Day%2010/338.%20Counting%20Bits/explanation.md) |
+| 1791 | Find Center of Star Graph (Daily Question) | Easy | [solution.cpp](Day%2010/1791.%20Find%20Center%20of%20Star%20Graph/solution.cpp) | [explanation.md](Day%2010/1791.%20Find%20Center%20of%20Star%20Graph/explanation.md) |
+
 ## Folder layout
 
 ```
