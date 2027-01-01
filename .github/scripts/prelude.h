@@ -15,3 +15,5 @@ struct TreeNode {
     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
     TreeNode(int x, TreeNode *l, TreeNode *r) : val(x), left(l), right(r) {}
 };
+// 278. First Bad Version: LeetCode provides this API.
+bool isBadVersion(int version);

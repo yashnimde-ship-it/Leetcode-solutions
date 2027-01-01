@@ -118,6 +118,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 338 | Counting Bits | Easy | [solution.cpp](Day%2010/338.%20Counting%20Bits/solution.cpp) | [explanation.md](Day%2010/338.%20Counting%20Bits/explanation.md) |
 | 1791 | Find Center of Star Graph (Daily Question) | Easy | [solution.cpp](Day%2010/1791.%20Find%20Center%20of%20Star%20Graph/solution.cpp) | [explanation.md](Day%2010/1791.%20Find%20Center%20of%20Star%20Graph/explanation.md) |
 
+### Day 11
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 53 | Maximum Subarray | Medium | [solution.cpp](Day%2011/53.%20Maximum%20Subarray/solution.cpp) | [explanation.md](Day%2011/53.%20Maximum%20Subarray/explanation.md) |
+| 98 | Validate Binary Search Tree | Medium | [solution.cpp](Day%2011/98.%20Validate%20Binary%20Search%20Tree/solution.cpp) | [explanation.md](Day%2011/98.%20Validate%20Binary%20Search%20Tree/explanation.md) |
+| 101 | Symmetric Tree | Easy | [solution.cpp](Day%2011/101.%20Symmetric%20Tree/solution.cpp) | [explanation.md](Day%2011/101.%20Symmetric%20Tree/explanation.md) |
+| 278 | First Bad Version (Daily Question) | Easy | [solution.cpp](Day%2011/278.%20First%20Bad%20Version/solution.cpp) | [explanation.md](Day%2011/278.%20First%20Bad%20Version/explanation.md) |
+| 392 | Is Subsequence | Easy | [solution.cpp](Day%2011/392.%20Is%20Subsequence/solution.cpp) | [explanation.md](Day%2011/392.%20Is%20Subsequence/explanation.md) |
+| 543 | Diameter of Binary Tree | Easy | [solution.cpp](Day%2011/543.%20Diameter%20of%20Binary%20Tree/solution.cpp) | [explanation.md](Day%2011/543.%20Diameter%20of%20Binary%20Tree/explanation.md) |
+
 ## Folder layout
 
 ```
