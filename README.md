@@ -129,6 +129,17 @@ Every push is checked by GitHub Actions: each `solution.cpp` must compile as C++
 | 392 | Is Subsequence | Easy | [solution.cpp](Day%2011/392.%20Is%20Subsequence/solution.cpp) | [explanation.md](Day%2011/392.%20Is%20Subsequence/explanation.md) |
 | 543 | Diameter of Binary Tree | Easy | [solution.cpp](Day%2011/543.%20Diameter%20of%20Binary%20Tree/solution.cpp) | [explanation.md](Day%2011/543.%20Diameter%20of%20Binary%20Tree/explanation.md) |
 
+### Day 12
+
+| # | Problem | Difficulty | Solution | Explanation |
+|---|---|---|---|---|
+| 2 | Add Two Numbers | Medium | [solution.cpp](Day%2012/2.%20Add%20Two%20Numbers/solution.cpp) | [explanation.md](Day%2012/2.%20Add%20Two%20Numbers/explanation.md) |
+| 66 | Plus One | Easy | [solution.cpp](Day%2012/66.%20Plus%20One/solution.cpp) | [explanation.md](Day%2012/66.%20Plus%20One/explanation.md) |
+| 83 | Remove Duplicates from Sorted List | Easy | [solution.cpp](Day%2012/83.%20Remove%20Duplicates%20from%20Sorted%20List/solution.cpp) | [explanation.md](Day%2012/83.%20Remove%20Duplicates%20from%20Sorted%20List/explanation.md) |
+| 112 | Path Sum | Easy | [solution.cpp](Day%2012/112.%20Path%20Sum/solution.cpp) | [explanation.md](Day%2012/112.%20Path%20Sum/explanation.md) |
+| 230 | Kth Smallest Element in a BST | Medium | [solution.cpp](Day%2012/230.%20Kth%20Smallest%20Element%20in%20a%20BST/solution.cpp) | [explanation.md](Day%2012/230.%20Kth%20Smallest%20Element%20in%20a%20BST/explanation.md) |
+| 1796 | Second Largest Digit in a String (Daily Question) | Easy | [solution.cpp](Day%2012/1796.%20Second%20Largest%20Digit%20in%20a%20String/solution.cpp) | [explanation.md](Day%2012/1796.%20Second%20Largest%20Digit%20in%20a%20String/explanation.md) |
+
 ## Folder layout
 
 ```
